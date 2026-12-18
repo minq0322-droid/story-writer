@@ -152,11 +152,11 @@ html.pc-dashboard .cta { bottom: 16px; gap: 8px; }
 html.pc-dashboard .cta button { min-width: 0; padding: 4px 12px; font-size: 13px; min-height: 26px; }
 .far-galaxy { position: absolute; z-index: 3; top: calc(132px + env(safe-area-inset-top)); right: 26px; width: 84px; padding: 0; border: 0; background: none; color: var(--dim); font: inherit; cursor: pointer; opacity: .72; transition: opacity .18s cubic-bezier(.2,.75,.18,1); }
 .far-galaxy:hover, .far-galaxy:focus-visible { opacity: 1; }
-.far-galaxy svg { display: block; width: 84px; height: 84px; overflow: visible; }
-.far-galaxy .spin { transform-origin: 0 0; animation: far-spin 240s linear infinite; }
-html[data-pilsa] .far-galaxy { --far: #f1d79c; }
+.far-galaxy .perspective { display: block; width: 96px; height: 96px; transform: rotate(-24deg) scaleY(.55); }
+.far-galaxy img { display: block; width: 96px; height: 96px; animation: far-spin 300s linear infinite; }
+html[data-pilsa] .far-galaxy img { filter: sepia(.5) saturate(1.3); }
 @keyframes far-spin { to { transform: rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) { .far-galaxy .spin { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .far-galaxy img { animation: none; } }
 html.full .far-galaxy { right: 44px; }
 html.pc-dashboard .far-galaxy { top: 64px; right: 16px; }
 @media (min-width: 900px) { .far-galaxy, html.full .far-galaxy { top: auto; bottom: 16%; right: 10%; } html.pc-dashboard .far-galaxy { top: auto; bottom: 16px; right: 16px; } }
@@ -168,7 +168,7 @@ html.pc-dashboard .far-galaxy { top: 64px; right: 16px; }
     <div class="head"><span class="mark"><i class="mark-logo" aria-hidden="true"></i>ODOD</span><span class="head-tools"><button class="round small" id="orbitButton" aria-label="궤도 조절" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="2.6"/><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="10"/></svg></button><button class="round" id="newWork" aria-label="새 작품">＋</button></span></div>
     <div class="orbit-panel" id="orbitPanel" role="dialog" aria-label="궤도 조절" hidden><div class="row1"><p>행성이나 궤도를 끌어 거리 조절</p><button id="gapReset" class="link">기본값</button></div><div class="row2"><div class="speeds" id="speeds" role="group" aria-label="회전 속도"><button data-speed="0">멈춤</button><button data-speed="0.5">느리게</button><button data-speed="1">보통</button><button data-speed="2">빠르게</button></div><button id="orbitDone" class="done">완료</button></div></div>
     <h1 id="headline">세계<small id="sub"></small></h1>
-    <button class="far-galaxy" id="farGalaxy" aria-label="필사 은하로 가기"><svg viewBox="-42 -42 84 84" aria-hidden="true"><defs><radialGradient id="farCore"><stop offset="0" stop-color="#fffaf0"/><stop offset=".35" stop-color="var(--far, #bfe3ff)" stop-opacity=".75"/><stop offset="1" stop-color="var(--far, #bfe3ff)" stop-opacity="0"/></radialGradient></defs><g transform="rotate(-24) scale(1 .46)"><g class="spin" id="farArms"></g><circle r="13" fill="url(#farCore)"/></g></svg></button>
+    <button class="far-galaxy" id="farGalaxy" aria-label="필사 은하로 가기"><span class="perspective"><img src="far-galaxy.webp" alt="" width="96" height="96"></span></button>
     <svg class="system" id="system"></svg>
     <button class="focus" id="focus"><span class="n" id="fN"></span><b id="fT"></b><span class="meta"><span id="fM"></span><span class="go">열기 ›</span></span><span class="line" id="fL"></span></button>
     <div class="foot"><button class="pill" id="listButton">작품 목록</button></div>
@@ -207,17 +207,7 @@ if (host && new URLSearchParams(location.search).has('dashboard') && !host.match
 const embedded = !!(host && window.__storyWorlds);
 if (embedded || matchMedia('(max-width: 500px)').matches || new URLSearchParams(location.search).has('full')) document.documentElement.classList.add('full');
 const post = message => { if (embedded) host.postMessage({ source: 'story-world', ...message }, location.origin); };
-// 2026-12-17 (작가): 다른 은하는 하늘 한쪽에 저 멀리 작게 — 두 갈래 나선 팔을 점으로 한 번만 그린다.
-(() => {
-  const arms = document.getElementById('farArms');
-  let dots = '';
-  for (let arm = 0; arm < 2; arm++) for (let i = 0; i < 70; i++) {
-    const t = i / 69, a = t * 3.4 * Math.PI + arm * Math.PI, r = 5 + t * 34, jitter = Math.sin(i * 12.9898 + arm * 78.233) * 2.2;
-    dots += `<circle cx="${((r + jitter) * Math.cos(a)).toFixed(2)}" cy="${((r + jitter) * Math.sin(a)).toFixed(2)}" r="${(1.5 - t * .9).toFixed(2)}" fill="var(--far, #bfe3ff)" opacity="${(.95 - t * .7).toFixed(2)}"/>`;
-  }
-  arms.innerHTML = dots;
-  document.getElementById('farGalaxy').addEventListener('click', () => post({ type: 'galaxy' }));
-})();
+document.getElementById('farGalaxy').addEventListener('click', () => post({ type: 'galaxy' }));
 // The finished planets of the earlier renderer, baked at growth 100 (planets/{form}{a|b}.webp).
 const forms = [
   { name: '푸른 대륙', col: '#6fb6ff' }, { name: '군도의 바다', col: '#6fd6cf' }, { name: '초록 숲', col: '#8fd48a' },
