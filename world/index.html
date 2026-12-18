@@ -205,6 +205,7 @@ addEventListener('message', event => {
 const host = window.parent !== window ? window.parent : null;
 if (host && new URLSearchParams(location.search).has('dashboard') && !host.matchMedia('(max-width: 700px), (pointer: coarse) and (max-height: 500px)').matches) document.documentElement.classList.add('pc-dashboard');
 const embedded = !!(host && window.__storyWorlds);
+const pilsa = window.parent.__storyGalaxy === 'pilsa';
 if (embedded || matchMedia('(max-width: 500px)').matches || new URLSearchParams(location.search).has('full')) document.documentElement.classList.add('full');
 const post = message => { if (embedded) host.postMessage({ source: 'story-world', ...message }, location.origin); };
 document.getElementById('farGalaxy').addEventListener('click', () => post({ type: 'galaxy' }));
@@ -315,7 +316,7 @@ function buildSystem() {
   bodies = worlds.map((w, i) => {
     // One work sits on a wide orbit instead of hugging the sun. A hand-set distance wins.
     const hand = radii[w.id];
-    const r = Number.isFinite(hand) ? nearest + Math.max(0, Math.min(1, hand)) * Math.max(0, limit - nearest) : n === 1 ? Math.min(limit, minR + (maxR - minR) * .5 * gaps.between) : minR + step * i, f = weight(w), size = (5 + 6 * f) * k;
+    const r = Number.isFinite(hand) ? nearest + Math.max(0, Math.min(1, hand)) * Math.max(0, limit - nearest) : n === 1 ? Math.min(limit, minR + (maxR - minR) * .5 * gaps.between) : minR + step * i, f = pilsa ? Math.min(weight(w), .4) : weight(w), size = (5 + 6 * f) * k;
     const ring = el('circle', { class: 'ring', cx: C.x, cy: C.y, r, fill: 'none', stroke: '#e7dcc4', 'stroke-opacity': .28, 'stroke-width': 1 });
     const lg = el('linearGradient', { id: 't' + i, gradientUnits: 'userSpaceOnUse' }, defs);
     el('stop', { offset: 0, 'stop-color': w.p.col, 'stop-opacity': 0 }, lg); el('stop', { offset: 1, 'stop-color': w.p.col, 'stop-opacity': .8 }, lg);
@@ -323,12 +324,12 @@ function buildSystem() {
     const g = el('g', { class: 'planet-dot', tabindex: 0, role: 'button', 'aria-label': w.title + ' 열기' });
     el('circle', { r: Math.max(22, size + 12), fill: 'transparent' }, g);
     // 2026-11-12 작가: light softly radiates from every planet (dark worlds too), and every planet wears its ring.
-    el('circle', { r: size * 2.6, fill: '#fff1d6', opacity: .16, filter: 'url(#soft)' }, g);
-    el('circle', { r: size * (2 + 1.4 * f), fill: w.p.col, opacity: .28 + .3 * f, filter: 'url(#soft)' }, g);
+    el('circle', { r: size * 1.7, fill: '#fff1d6', opacity: .16, filter: 'url(#soft)' }, g);
+    el('circle', { r: size * (1.5 + .5 * f), fill: w.p.col, opacity: .2 + .15 * f, filter: 'url(#soft)' }, g);
     const halo = el('circle', { r: size + 6 * k, fill: 'none', stroke: w.p.col, 'stroke-opacity': .45, 'stroke-width': 1 }, g);
     const img = el('image', { style: `filter:${tintFilter(w)}`, href: planetSrc(w, true), x: -size / sphereOf(w.form), y: -size / sphereOf(w.form), width: 2 * size / sphereOf(w.form), height: 2 * size / sphereOf(w.form) }, g);
     const old = bodies[i];
-    const b = { w, i, r, size, img, a: old ? old.a : (2.72 + i * 2.39996) % 6.283, speed: .11 / Math.pow(Math.max(1, r / minR), 1.5) * (n === 1 ? 2.2 : 1), g, halo, ring, trail, lg };
+    const b = { w, i, r, size, img, a: old ? old.a : (2.72 + i * 2.39996) % 6.283, speed: .11 / Math.pow(Math.max(1, r / minR), 1.2) * (n === 1 ? 2.2 : 1), g, halo, ring, trail, lg };
     g.addEventListener('click', () => { if (!adjusting) open(i, g); });
     g.addEventListener('pointerdown', e => { if (!adjusting) return; e.preventDefault(); drag = b; try { g.setPointerCapture(e.pointerId); } catch {} });
     g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(i, g); } });
@@ -509,7 +510,7 @@ svg.addEventListener('pointermove', e => {
   if (!drag || !geo) return;
   const box = svg.getBoundingClientRect(), x = e.clientX - box.left - C.x, y = e.clientY - box.top - C.y;
   const r = Math.max(geo.nearest, Math.min(geo.limit, Math.hypot(x, y)));
-  drag.r = r; if (!byRing) drag.a = Math.atan2(y, x); drag.speed = .11 / Math.pow(Math.max(1, r / geo.minR), 1.5);
+  drag.r = r; if (!byRing) drag.a = Math.atan2(y, x); drag.speed = .11 / Math.pow(Math.max(1, r / geo.minR), 1.2);
   drag.ring.setAttribute('r', r); place(drag);
 });
 const endDrag = () => {
