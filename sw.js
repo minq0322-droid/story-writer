@@ -1,8 +1,8 @@
 
 const PREFIX = 'story-app-' + encodeURIComponent(self.registration.scope) + '-';
-const CACHE = PREFIX + '0ce3cd5d3e29';
-const FILES = ["fonts/fonts.css","fonts/SUIT-Variable.woff2","index.html","manifest.webmanifest","icon.svg","apple-touch-icon.png","icon-192.png","icon-512.png","icon-lotus-192-v2.png","icon-lotus-512-v2.png","apple-touch-icon-lotus-v2.png","icon-lotus-v2.svg","assets/index-CJo26ecr.css","assets/ImportPage-BBnFpU9o.css","assets/index-Cm_XsMjn.js","assets/worker-C6wKds6z.js","assets/worker-uSqiw7i1.js"].map(path => new URL(path, self.registration.scope).href);
-const LAZY = ["assets/ImportPage-DY4E1A4D.js","assets/download-Boa8ZINn.js","assets/browser-CL5Om0mj.js"].map(path => new URL(path, self.registration.scope).href);
+const CACHE = PREFIX + 'bb9ad8702354';
+const FILES = ["fonts/fonts.css","fonts/SUIT-Variable.woff2","index.html","manifest.webmanifest","icon.svg","apple-touch-icon.png","icon-192.png","icon-512.png","icon-lotus-192-v2.png","icon-lotus-512-v2.png","apple-touch-icon-lotus-v2.png","icon-lotus-v2.svg","assets/index-CJo26ecr.css","assets/ImportPage-BBnFpU9o.css","assets/index-CDSEqnI1.js","assets/worker-uSqiw7i1.js","assets/worker-C6wKds6z.js"].map(path => new URL(path, self.registration.scope).href);
+const LAZY = ["assets/ImportPage-CafiGlhY.js","assets/download-B0YS4jq3.js","assets/browser-OYmdO3SA.js"].map(path => new URL(path, self.registration.scope).href);
 const FONT_CACHE = PREFIX + 'fonts-1';
 const FONTS = ["fonts/RIDIBatang.woff","fonts/MaruBuri-Regular.woff2","fonts/MaruBuri-SemiBold.woff2","fonts/MaruBuri-Bold.woff2"].map(path => new URL(path, self.registration.scope).href);
 self.addEventListener('install', event => {

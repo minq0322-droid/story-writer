@@ -161,6 +161,16 @@ html.full .far-galaxy { right: 44px; }
 html.pc-dashboard .far-galaxy { top: 64px; right: 16px; }
 /* 2026-12-23 작가: PC 는 바깥 궤도의 오른쪽 위, 작품 목록(왼쪽 끝 = 오른쪽에서 388px)의 왼쪽. */
 @media (min-width: 900px) { .far-galaxy, html.full .far-galaxy { top: 140px; right: clamp(414px, 36vw, 600px); } html.pc-dashboard .far-galaxy { top: auto; bottom: 16px; right: 16px; } }
+/* 2026-12-23 작가: 집필기에서 작품 전개 대시보드(이 PC 의 localhost:7812)로 건너가는 은하. */
+.far-galaxy.atlas-galaxy, html.full .far-galaxy.atlas-galaxy { display: none; top: auto; bottom: 140px; right: clamp(414px, 36vw, 600px); width: 96px; text-decoration: none; }
+.atlas-galaxy .perspective { transform: rotate(28deg) scaleY(.34); }
+.atlas-galaxy img, html[data-pilsa] .atlas-galaxy img { filter: hue-rotate(180deg) saturate(1.5); animation-direction: reverse; }
+.atlas-galaxy .galaxy-name { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); font: 12px/1.6 SUIT, sans-serif; color: var(--dim); white-space: nowrap; opacity: 0; transition: opacity .18s var(--ease); }
+.atlas-galaxy:hover .galaxy-name, .atlas-galaxy:focus-visible .galaxy-name { opacity: 1; }
+@media (min-width: 900px) and (hover: hover) and (pointer: fine) { .far-galaxy.atlas-galaxy, html.full .far-galaxy.atlas-galaxy { display: block; } }
+html.pc-dashboard .far-galaxy.atlas-galaxy { display: none; }
+@media (max-height: 560px) { .far-galaxy.atlas-galaxy, html.full .far-galaxy.atlas-galaxy { display: none; } }
+@media (prefers-reduced-motion: reduce) { .atlas-galaxy img { animation: none; } }
 </style>
 <div class="phone" id="phone">
   <div class="sky"></div><canvas class="stars" id="stars"></canvas>
@@ -170,6 +180,7 @@ html.pc-dashboard .far-galaxy { top: 64px; right: 16px; }
     <div class="orbit-panel" id="orbitPanel" role="dialog" aria-label="궤도 조절" hidden><div class="row1"><p>행성이나 궤도를 끌어 거리 조절</p><button id="gapReset" class="link">기본값</button></div><div class="row2"><div class="speeds" id="speeds" role="group" aria-label="회전 속도"><button data-speed="0">멈춤</button><button data-speed="0.5">느리게</button><button data-speed="1">보통</button><button data-speed="2">빠르게</button></div><button id="orbitDone" class="done">완료</button></div></div>
     <h1 id="headline">세계<small id="sub"></small></h1>
     <button class="far-galaxy" id="farGalaxy" aria-label="필사 은하로 가기"><span class="perspective"><img src="far-galaxy.webp" alt="" width="96" height="96"></span></button>
+    <a class="far-galaxy atlas-galaxy" id="atlasGalaxy" href="http://localhost:7812/" target="_blank" rel="noopener" referrerpolicy="no-referrer" aria-label="작품 전개 대시보드 열기"><span class="perspective"><img src="far-galaxy.webp" alt="" width="96" height="96"></span><span class="galaxy-name" aria-hidden="true">작품 전개</span></a>
     <svg class="system" id="system"></svg>
     <button class="focus" id="focus"><span class="n" id="fN"></span><b id="fT"></b><span class="meta"><span id="fM"></span><span class="go">열기 ›</span></span><span class="line" id="fL"></span></button>
     <div class="foot"><button class="pill" id="listButton">작품 목록</button></div>
