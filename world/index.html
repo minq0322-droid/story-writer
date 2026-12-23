@@ -159,7 +159,8 @@ html[data-pilsa] .far-galaxy img { filter: sepia(.5) saturate(1.3); }
 @media (prefers-reduced-motion: reduce) { .far-galaxy img { animation: none; } }
 html.full .far-galaxy { right: 44px; }
 html.pc-dashboard .far-galaxy { top: 64px; right: 16px; }
-@media (min-width: 900px) { .far-galaxy, html.full .far-galaxy { top: auto; bottom: 16%; right: 10%; } html.pc-dashboard .far-galaxy { top: auto; bottom: 16px; right: 16px; } }
+/* 2026-12-23 작가: PC 는 바깥 궤도의 오른쪽 위, 작품 목록(왼쪽 끝 = 오른쪽에서 388px)의 왼쪽. */
+@media (min-width: 900px) { .far-galaxy, html.full .far-galaxy { top: 140px; right: clamp(414px, 36vw, 600px); } html.pc-dashboard .far-galaxy { top: auto; bottom: 16px; right: 16px; } }
 </style>
 <div class="phone" id="phone">
   <div class="sky"></div><canvas class="stars" id="stars"></canvas>
